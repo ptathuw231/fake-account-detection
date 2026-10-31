@@ -1,0 +1,9 @@
+data/
+models/
+results/
+*.parquet
+*.csv
+*.zip
+.venv/
+__pycache__/
+.ipynb_checkpoints/

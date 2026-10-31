@@ -1,0 +1,10 @@
+   pyspark==3.5.3
+   pandas<3
+   numpy
+   pyarrow
+   matplotlib
+   seaborn
+   scikit-learn
+   streamlit
+   jupyter
+   ipykernel
