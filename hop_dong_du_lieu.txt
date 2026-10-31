@@ -16,7 +16,7 @@ Cập nhật: 31/10/2026 (mốc M3). File này do TV1 cập nhật. Khi cần đ
 - Chỉ giữ những tài khoản có tweet trong 6 nhóm trên. Nhóm thật chỉ có 1.084/3.474 tài khoản có tweet.
 - Số tài khoản cuối cùng sẽ chốt trong accounts_final.csv (M4).
 - Bộ A và bộ B dùng chung đúng tập tài khoản trong accounts_final.
-- Không điền 0 hay thêm cột đánh dấu "có tweet" cho tài khoản thiếu tweet, vì tài khoản thiếu tweet phần lớn là tài khoản thật, mô hình sẽ đoán nhãn dựa vào đó.
+- Không điền 0 hay thêm cột đánh dấu "có tweet" cho tài khoản thiếu tweet, vì riêng nhóm thật đã có 2.390 tài khoản không có tweet, mô hình có thể đoán nhãn dựa vào việc có tweet hay không.
 
 4. Các cột không đưa vào mô hình
 - id, group, label: dùng để định danh và làm nhãn.
