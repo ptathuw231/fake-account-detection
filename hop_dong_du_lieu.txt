@@ -1,39 +1,44 @@
-HỢP ĐỒNG DỮ LIỆU – PROJECT 19 (Fake account detection)
-Phiên bản: M1 – 31/10/2026. Người giữ file: TV1. Muốn đổi: TV1 sửa file này trước, báo Zalo, rồi mới đẩy dữ liệu mới.
+HỢP ĐỒNG DỮ LIỆU - PROJECT 19 (Fake account detection)
+Cập nhật: 31/10/2026 (mốc M3). File này do TV1 cập nhật. Khi cần đổi tên cột hay thêm cột thì sửa file này trước rồi báo nhóm.
 
-1. DỮ LIỆU GỐC
-- Cresci-2017, thư mục: data/raw/cresci-2017.csv/datasets_full.csv/<nhóm>.csv/users.csv và tweets.csv
-- Nhãn lấy theo tên nhóm: genuine_accounts = 0 (thật); 8 nhóm còn lại = 1 (giả).
-- Nhóm có tweets.csv (6): genuine_accounts, fake_followers, social_spambots_1/2/3, traditional_spambots_1
-- Nhóm KHÔNG có tweets.csv (3): traditional_spambots_2/3/4 -> loại khỏi thí nghiệm chính.
+1. Dữ liệu gốc
+- Bộ Cresci-2017, nằm trong data/raw/cresci-2017.csv/datasets_full.csv/, mỗi nhóm là một thư mục <tên nhóm>.csv có users.csv và tweets.csv.
+- Nhãn gán theo nhóm: genuine_accounts là tài khoản thật (0), 8 nhóm còn lại là tài khoản giả (1).
+- 6 nhóm có tweets.csv: genuine_accounts, fake_followers, social_spambots_1/2/3, traditional_spambots_1.
+- 3 nhóm traditional_spambots_2/3/4 không có tweets.csv nên không dùng trong thí nghiệm chính.
 
-2. KHOÁ TÀI KHOẢN
-- Khoá = id (Twitter user ID, kiểu string). KEY = ["id"].
-- Đã kiểm tra: id trùng giữa nhóm = 0, nhãn mâu thuẫn = 0, trùng trong nhóm = 0.
-- Nối tweet với hồ sơ: tweets.user_id = users.id. Mã tweet: tweets.id.
+2. Khoá tài khoản
+- Dùng cột id (Twitter user ID, kiểu string) làm khoá, KEY = ["id"].
+- Đã kiểm tra: không có id nào trùng giữa các nhóm, không có id nào bị gán 2 nhãn, không có dòng trùng trong cùng nhóm.
+- Nối tweet với hồ sơ theo tweets.user_id = users.id. Mỗi tweet có mã riêng ở cột tweets.id.
 
-3. THÍ NGHIỆM CHÍNH
-- 6 nhóm có tweet: 12.737 tài khoản (3.474 thật / 9.263 giả) – số chốt cuối cùng ở accounts_final.csv (M4).
-- Bộ A và bộ B dùng CÙNG tập tài khoản accounts_final.
+3. Thí nghiệm chính
+- Chỉ giữ những tài khoản có tweet trong 6 nhóm trên. Nhóm thật chỉ có 1.084/3.474 tài khoản có tweet.
+- Số tài khoản cuối cùng sẽ chốt trong accounts_final.csv (M4).
+- Bộ A và bộ B dùng chung đúng tập tài khoản trong accounts_final.
+- Không điền 0 hay thêm cột đánh dấu "có tweet" cho tài khoản thiếu tweet, vì tài khoản thiếu tweet phần lớn là tài khoản thật, mô hình sẽ đoán nhãn dựa vào đó.
 
-4. CỘT KHÔNG ĐƯỢC DÙNG LÀM ĐẶC TRƯNG
-- id, group, label (định danh / nhãn)
-- test_set_1, test_set_2 (đánh dấu tập test của bài báo gốc, chỉ có ở vài nhóm -> rò rỉ)
-- crawled_at, timestamp, updated (thời điểm thu thập, khác nhau giữa các nhóm)
-- name, screen_name, description, url dạng chữ (chỉ dùng để tạo đặc trưng số)
+4. Các cột không đưa vào mô hình
+- id, group, label: dùng để định danh và làm nhãn.
+- test_set_1, test_set_2: cột đánh dấu tập test của bài báo gốc, chỉ có ở vài nhóm (đã xoá khỏi users_clean).
+- crawled_at, timestamp, updated: thời điểm thu thập, mỗi nhóm một khác.
+- name, screen_name, description, url: dạng chữ, chỉ dùng để tính ra đặc trưng số.
+- n_tweets: số tweet mỗi tài khoản phụ thuộc cách tác giả thu thập, chỉ dùng để thống kê.
 
-5. FILE BÀN GIAO VÀ CỘT
-- features_A_vX.parquet / features_A_final.parquet (1 dòng = 1 tài khoản):
-  id (string), group (string), label (0/1), các cột profile_cols (double, thiếu để null), cờ <tên>_missing nếu có
-- features_B_vX.parquet / features_B_final.parquet: toàn bộ cột của A + behavior_cols (double)
-- accounts_final.csv: id, group, label
-- results.csv (TV2): feature_set, model, params, accuracy, precision_fake, recall_fake, f1_fake, auc, train_time_s
+5. File bàn giao
+- features_A_vX.parquet và features_A_final.parquet (mỗi dòng là một tài khoản): id (string), group (string), label (0/1), các cột trong profile_cols (double, ô thiếu để null), thêm cột <tên>_missing nếu có cột bị thiếu.
+- features_B_vX.parquet và features_B_final.parquet: giống bộ A, thêm các cột trong behavior_cols (double).
+- accounts_final.csv: id, group, label.
+- results.csv (TV2 làm): feature_set, model, params, accuracy, precision_fake, recall_fake, f1_fake, auc, train_time_s.
+- Đã đưa lên Drive/ban_giao (nén zip):
+  + M2: features_A_sample.parquet, 1.438 dòng (375 thật, 1.063 giả), dùng để chạy thử code.
+  + M3: features_A_v1.parquet, 14.368 dòng (đủ 9 nhóm, chưa lọc theo tweet), chỉ dùng để chạy nháp.
 
-profile_cols (dự kiến, chốt ở M3):
+profile_cols (đã chốt ở M3, 12 cột, đều là double, không có giá trị thiếu):
   statuses_count, followers_count, friends_count, favourites_count, listed_count,
   follower_friend_ratio, has_description, description_len, has_url,
   screen_name_len, digits_in_name, default_profile_image
-  (account_age_days, tweets_per_day: CHƯA CHỐT – cần mốc thời điểm thu thập; fake_followers thiếu crawled_at)
+  Không dùng account_age_days và tweets_per_day vì dữ liệu không có thời điểm thu thập chung cho các nhóm.
 
 behavior_cols (dự kiến, chốt ở M4):
   avg_tweet_len, std_tweet_len, retweet_ratio, url_ratio,
