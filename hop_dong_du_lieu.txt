@@ -1,0 +1,40 @@
+HỢP ĐỒNG DỮ LIỆU – PROJECT 19 (Fake account detection)
+Phiên bản: M1 – 31/10/2026. Người giữ file: TV1. Muốn đổi: TV1 sửa file này trước, báo Zalo, rồi mới đẩy dữ liệu mới.
+
+1. DỮ LIỆU GỐC
+- Cresci-2017, thư mục: data/raw/cresci-2017.csv/datasets_full.csv/<nhóm>.csv/users.csv và tweets.csv
+- Nhãn lấy theo tên nhóm: genuine_accounts = 0 (thật); 8 nhóm còn lại = 1 (giả).
+- Nhóm có tweets.csv (6): genuine_accounts, fake_followers, social_spambots_1/2/3, traditional_spambots_1
+- Nhóm KHÔNG có tweets.csv (3): traditional_spambots_2/3/4 -> loại khỏi thí nghiệm chính.
+
+2. KHOÁ TÀI KHOẢN
+- Khoá = id (Twitter user ID, kiểu string). KEY = ["id"].
+- Đã kiểm tra: id trùng giữa nhóm = 0, nhãn mâu thuẫn = 0, trùng trong nhóm = 0.
+- Nối tweet với hồ sơ: tweets.user_id = users.id. Mã tweet: tweets.id.
+
+3. THÍ NGHIỆM CHÍNH
+- 6 nhóm có tweet: 12.737 tài khoản (3.474 thật / 9.263 giả) – số chốt cuối cùng ở accounts_final.csv (M4).
+- Bộ A và bộ B dùng CÙNG tập tài khoản accounts_final.
+
+4. CỘT KHÔNG ĐƯỢC DÙNG LÀM ĐẶC TRƯNG
+- id, group, label (định danh / nhãn)
+- test_set_1, test_set_2 (đánh dấu tập test của bài báo gốc, chỉ có ở vài nhóm -> rò rỉ)
+- crawled_at, timestamp, updated (thời điểm thu thập, khác nhau giữa các nhóm)
+- name, screen_name, description, url dạng chữ (chỉ dùng để tạo đặc trưng số)
+
+5. FILE BÀN GIAO VÀ CỘT
+- features_A_vX.parquet / features_A_final.parquet (1 dòng = 1 tài khoản):
+  id (string), group (string), label (0/1), các cột profile_cols (double, thiếu để null), cờ <tên>_missing nếu có
+- features_B_vX.parquet / features_B_final.parquet: toàn bộ cột của A + behavior_cols (double)
+- accounts_final.csv: id, group, label
+- results.csv (TV2): feature_set, model, params, accuracy, precision_fake, recall_fake, f1_fake, auc, train_time_s
+
+profile_cols (dự kiến, chốt ở M3):
+  statuses_count, followers_count, friends_count, favourites_count, listed_count,
+  follower_friend_ratio, has_description, description_len, has_url,
+  screen_name_len, digits_in_name, default_profile_image
+  (account_age_days, tweets_per_day: CHƯA CHỐT – cần mốc thời điểm thu thập; fake_followers thiếu crawled_at)
+
+behavior_cols (dự kiến, chốt ở M4):
+  avg_tweet_len, std_tweet_len, retweet_ratio, url_ratio,
+  hashtag_ratio, mention_ratio, duplicate_ratio

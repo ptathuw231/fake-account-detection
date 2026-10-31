@@ -1,0 +1,73 @@
+Tìm thấy 18 file CSV
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\crowdflower_results.csv\crowdflower_results_aggregated.csv  (0.6 MB)
+Số dòng: 4428
+Cột: crowdflower_id, trusted_answers, last_answer_at, class, class_confidence, ground_truth_class, comments, account_type, dataset, twitter_user_id, twitter_screen_name
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\crowdflower_results.csv\crowdflower_results_contributors.csv  (0.0 MB)
+Số dòng: 247
+Cột: contributor_id, external_id, answers_count, gold_count, missed_gold_count, channel, contributor_country, contributor_city, contributor_last_ip, trust_overall, submission_rate
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\crowdflower_results.csv\crowdflower_results_detailed.csv  (1.8 MB)
+Số dòng: 13284
+Cột: crowdflower_id, channel, trust, contributor_id, class, ground_truth_class, comment, account_type, dataset, twitter_user_id, twitter_screen_name
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\fake_followers.csv\tweets.csv  (49.8 MB)
+Số dòng: 196027
+Cột: created_at, id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, timestamp
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\fake_followers.csv\users.csv  (1.9 MB)
+Số dòng: 3351
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, created_at, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\genuine_accounts.csv\tweets.csv  (1011.4 MB)
+Số dòng: 2839362
+Cột: id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\genuine_accounts.csv\users.csv  (2.5 MB)
+Số dòng: 3474
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated, test_set_1, test_set_2
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_1.csv\tweets.csv  (560.6 MB)
+Số dòng: 1610034
+Cột: id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_1.csv\users.csv  (0.6 MB)
+Số dòng: 991
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated, test_set_1
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_2.csv\tweets.csv  (146.1 MB)
+Số dòng: 428542
+Cột: id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_2.csv\users.csv  (2.0 MB)
+Số dòng: 3457
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_3.csv\tweets.csv  (475.5 MB)
+Số dòng: 1418557
+Cột: id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\social_spambots_3.csv\users.csv  (0.3 MB)
+Số dòng: 464
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated, test_set_2
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\traditional_spambots_1.csv\tweets.csv  (43.8 MB)
+Số dòng: 145094
+Cột: id, text, source, user_id, truncated, in_reply_to_status_id, in_reply_to_user_id, in_reply_to_screen_name, retweeted_status_id, geo, place, contributors, retweet_count, reply_count, favorite_count, favorited, retweeted, possibly_sensitive, num_hashtags, num_urls, num_mentions, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\traditional_spambots_1.csv\users.csv  (0.4 MB)
+Số dòng: 1000
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\traditional_spambots_2.csv\users.csv  (0.1 MB)
+Số dòng: 100
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\traditional_spambots_3.csv\users.csv  (0.3 MB)
+Số dòng: 403
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated
+
+=== D:\Project19\fake-account-detection\data\raw\cresci-2017.csv\datasets_full.csv\traditional_spambots_4.csv\users.csv  (0.9 MB)
+Số dòng: 1128
+Cột: id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, default_profile, default_profile_image, geo_enabled, profile_image_url, profile_banner_url, profile_use_background_image, profile_background_image_url_https, profile_text_color, profile_image_url_https, profile_sidebar_border_color, profile_background_tile, profile_sidebar_fill_color, profile_background_image_url, profile_background_color, profile_link_color, utc_offset, is_translator, follow_request_sent, protected, verified, notifications, description, contributors_enabled, following, created_at, timestamp, crawled_at, updated
