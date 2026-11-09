@@ -1,2 +1,108 @@
 # fake-account-detection
-Project 19 - Fake account detection in social networks (Big Data)
+
+**Đề tài 19 – Fake account detection in social networks**
+Môn Introduction to Big Data – GV: TS. Bùi Thanh Hùng – Trường Đại học Công nghiệp TP.HCM
+
+Phân loại tài khoản Twitter **thật / giả** (bot, spambot, fake follower) trên bộ dữ liệu **Cresci-2017** bằng **PySpark**.
+Thí nghiệm chính so sánh hai bộ đặc trưng trên cùng một tập tài khoản:
+
+- **Bộ A** – 12 đặc trưng hồ sơ (số tweet, followers, friends, lượt thích, mô tả, tên…)
+- **Bộ B** – bộ A + 8 đặc trưng hành vi tính từ khoảng 6,6 triệu tweet (độ dài tweet, tỉ lệ retweet, link, hashtag, mention, trùng lặp…)
+
+Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
+
+## Thành viên
+
+| Thành viên | MSSV | Phụ trách |
+|---|---|---|
+| Phạm Thị Anh Thư | 23643081 | TV1 – dữ liệu, làm sạch, EDA, đặc trưng bộ A và B |
+| *(TV2 điền)* | *(TV2 điền)* | TV2 – mô hình, đánh giá, demo |
+
+## Cấu trúc thư mục
+
+```
+fake-account-detection/
+├── config.py               # đường dẫn dùng chung, SEED = 42
+├── requirements.txt        # thư viện Python
+├── hop_dong_du_lieu.txt    # tên cột, khoá, danh sách đặc trưng, cột cấm dùng
+├── kiem_tra_du_lieu.py     # kiểm tra dữ liệu gốc (số dòng, tên cột)
+├── ket_qua_kiem_tra.txt    # kết quả của kiem_tra_du_lieu.py
+├── src/
+│   └── spark_session.py    # hàm get_spark() tạo phiên Spark
+├── notebooks/
+│   ├── 00_test_spark.ipynb
+│   ├── 01_eda.ipynb
+│   └── 02_preprocessing_features.ipynb
+├── data/                   # KHÔNG có trên GitHub (xem mục Dữ liệu)
+│   ├── raw/                #   dữ liệu gốc Cresci-2017
+│   └── processed/          #   dữ liệu đã xử lý (parquet, csv)
+├── results/figures/        # hình EDA_*.png, KQ_*.png
+└── models/                 # mô hình đã huấn luyện
+```
+
+`data/`, `results/`, `models/`, `.venv/` và các file `*.csv`, `*.parquet`, `*.zip` được chặn bằng `.gitignore`.
+
+## Cài đặt (Windows)
+
+**Yêu cầu:** Python 3.11, Java 17, Git. Máy dùng khi làm đề tài: Windows 11, RAM 16 GB.
+
+1. **Java 17** – cài JDK 17, tạo biến môi trường `JAVA_HOME` trỏ tới thư mục JDK.
+2. **Hadoop cho Windows** – tải `winutils.exe` và `hadoop.dll` (Hadoop 3.3.x) vào `C:\hadoop\bin`, tạo biến `HADOOP_HOME = C:\hadoop` và thêm `C:\hadoop\bin` vào `Path`. (Không cần trên Linux/macOS.)
+3. **Lấy code và cài thư viện** (PowerShell):
+
+```powershell
+git clone https://github.com/ptathuw231/fake-account-detection.git
+cd fake-account-detection
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt --no-cache-dir
+```
+
+Phiên bản chính: `pyspark==3.5.3`, `pandas<3` (pandas 3 chưa tương thích tốt với PySpark 3.5).
+
+4. Mở thư mục repo bằng VS Code, chọn kernel **.venv (Python 3.11)** cho các notebook.
+
+## Dữ liệu
+
+**Nguồn:** Cresci-2017, tải tại Bot Repository – https://botometer.osome.iu.edu/bot-repository/datasets.html (file `cresci-2017.csv.zip`, khoảng 444 MB).
+Dữ liệu do IIT-CNR (Ý) phát hành, **chỉ dùng cho nghiên cứu, không được phát tán lại**, nên không đưa lên GitHub.
+
+1. Đặt `cresci-2017.csv.zip` vào `data/raw/` và giải nén.
+2. Giải nén tiếp các file zip của từng nhóm bên trong `datasets_full.csv`, sao cho có đường dẫn dạng:
+
+```
+data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/users.csv
+data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
+```
+
+3. Kiểm tra: `python kiem_tra_du_lieu.py` → phải tìm thấy **18 file CSV**, kết quả ghi vào `ket_qua_kiem_tra.txt`.
+
+**Dữ liệu đã xử lý** (`features_A_final`, `features_B_final`, `accounts_final.csv`) nộp kèm qua Google Drive/USB, giải nén vào `data/processed/` để chạy thẳng phần mô hình mà không cần xử lý lại tweet.
+
+## Thứ tự chạy
+
+| Bước | File | Làm gì | Kết quả |
+|---|---|---|---|
+| 0 | `notebooks/00_test_spark.ipynb` | Kiểm tra Spark chạy và ghi được parquet | In “Ghi parquet OK” |
+| 1 | `kiem_tra_du_lieu.py` | Kiểm tra dữ liệu gốc | `ket_qua_kiem_tra.txt` |
+| 2 | `notebooks/01_eda.ipynb` | Đọc 9 nhóm, gán nhãn, làm sạch, kiểm tra khoá `id`, EDA | `users_clean.parquet` (14.368 tài khoản), `results/figures/EDA_*.png` |
+| 3 | `notebooks/02_preprocessing_features.ipynb` | Tạo bộ A; đọc, khử trùng 6.637.615 tweet; tạo bộ B; chốt tập tài khoản có tweet | `accounts_final.csv` (10.197 tài khoản: 1.083 thật / 9.114 giả), `features_A_final.parquet` (12 đặc trưng), `features_B_final.parquet` (20 đặc trưng) |
+| 4 | *(TV2 điền: notebook huấn luyện)* | Chia train/test, huấn luyện LR/DT/RF, cross-validation | *(TV2 điền)* |
+| 5 | *(TV2 điền: dự đoán thử, demo)* | | |
+
+Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc khoảng 2,2 GB tweet nên mất vài phút.
+
+## Các quyết định chính về dữ liệu
+
+- Nhãn theo nhóm: `genuine_accounts` = 0 (thật), 8 nhóm còn lại = 1 (giả). Khoá tài khoản = `id` (không trùng giữa các nhóm).
+- 3 nhóm `traditional_spambots_2/3/4` không có tweet → không dùng trong thí nghiệm chính.
+- Chỉ giữ tài khoản có tweet để bộ A và bộ B dùng **cùng một tập** tài khoản.
+- Không dùng tuổi tài khoản, số tweet thu được và các cột thời điểm thu thập để tránh rò rỉ thông tin về cách thu thập từng nhóm. Danh sách cột cấm dùng ghi trong `hop_dong_du_lieu.txt`.
+
+## Kết quả
+
+*(TV2 điền: bảng kết quả 6 mô hình, mô hình tốt nhất, hình KQ_*.png)*
+
+## Tài liệu tham khảo dữ liệu
+
+- S. Cresci, R. Di Pietro, M. Petrocchi, A. Spognardi, M. Tesconi. *The paradigm-shift of social spambots: Evidence, theories, and tools for the arms race.* WWW '17 Companion, 2017, pp. 963–972.
