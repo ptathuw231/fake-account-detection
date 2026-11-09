@@ -1,0 +1,24 @@
+# Stable checkout bytes: the locked M4 provenance hashes working-tree files.
+*.py text eol=lf
+*.ipynb text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.css text eol=lf
+*.toml text eol=lf
+/.gitattributes text eol=lf
+
+# Preserve existing TV1 checkout bytes without changing their committed content.
+/.gitignore text eol=crlf
+/README.md text eol=crlf
+/config.py text eol=crlf
+/hop_dong_du_lieu.txt text eol=crlf
+/ket_qua_kiem_tra.txt text eol=crlf
+/kiem_tra_du_lieu.py text eol=crlf
+/requirements.txt text eol=crlf
+/src/spark_session.py text eol=crlf
+/notebooks/00_test_spark.ipynb text eol=crlf
+/notebooks/01_eda.ipynb text eol=crlf
+/notebooks/02_preprocessing_features.ipynb text eol=crlf
+
+# This generated report is also byte-pinned by the official M4 handover.
+/reports/bao_cao_M4_chinh_thuc_20261109_111834_1dc92972.md text eol=crlf
