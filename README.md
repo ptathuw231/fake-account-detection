@@ -1,6 +1,7 @@
 # fake-account-detection
 
 **Đề tài 19 – Fake account detection in social networks**
+
 Môn Introduction to Big Data – GV: TS. Bùi Thanh Hùng – Trường Đại học Công nghiệp TP.HCM
 
 Phân loại tài khoản Twitter **thật / giả** (bot, spambot, fake follower) trên bộ dữ liệu **Cresci-2017** bằng **PySpark**.
@@ -101,7 +102,7 @@ Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc 
 
 ## Kết quả
 
-*(TV2 điền: bảng kết quả 6 mô hình, mô hình tốt nhất, hình KQ_*.png)*
+*(TV2 điền: bảng kết quả 6 mô hình, mô hình tốt nhất, hình `KQ_*.png`)*
 
 ## Tài liệu tham khảo dữ liệu
 
