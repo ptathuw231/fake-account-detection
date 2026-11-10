@@ -128,11 +128,12 @@ Các biểu đồ dưới đây xem được khi đã giải nén bộ artifact 
 
 ### So sánh các chỉ số trên Test
 
-![So sánh metric Test A/B](results/M4/20261109_111834_1dc92972/M5_summary/test_metrics_A_vs_B.png)
+<img width="2550" height="1360" alt="test_metrics_A_vs_B" src="https://github.com/user-attachments/assets/e66ad335-6f6e-4b2e-9e02-0033cc68f3a0" />
+
 
 ### Confusion matrix của RF_B
 
-![Confusion matrix RF_B](results/M4/20261109_111834_1dc92972/RF_B_confusion.png)
+<img width="928" height="768" alt="RF_B_confusion" src="https://github.com/user-attachments/assets/f9fc2267-d57b-4c12-b665-b6d55321fc32" />
 
 ## Tài liệu tham khảo dữ liệu
 
