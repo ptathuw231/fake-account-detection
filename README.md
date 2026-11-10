@@ -17,7 +17,7 @@ Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
 | Phạm Thị Anh Thư | 23643081 | TV1 – dữ liệu, làm sạch, EDA, đặc trưng bộ A và B |
-| *(TV2 điền)* | *(TV2 điền)* | TV2 – mô hình, đánh giá, demo |
+| Võ Khương Duy | 23646941 | TV2 – mô hình, đánh giá, demo |
 
 ## Cấu trúc thư mục
 
