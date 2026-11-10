@@ -45,6 +45,7 @@ fake-account-detection/
 │   ├── 04_cross_validation.ipynb
 │   └── history/            # bản lưu notebook 04 của phiên chính thức
 ├── demo/                   # DEMO CHÍNH – trang web Streamlit (xem mục Chạy demo)
+├── app/                    # hàm chỉ đọc kết quả M4 chính thức (notebook 04, mục 8 dùng)
 ├── scripts/                # script chạy huấn luyện, kiểm tra
 ├── reports/                # nhật ký, báo cáo kiểm thử từng bước của TV2
 ├── data/                   # KHÔNG có trên GitHub (xem mục Dữ liệu)
