@@ -1,0 +1,57 @@
+# Local Cybersecurity Analytics theme. No remote fonts, telemetry or services.
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#0E7490"
+backgroundColor = "#07101E"
+secondaryBackgroundColor = "#101D31"
+textColor = "#E8EEF8"
+borderColor = "#25344B"
+linkColor = "#67E8F9"
+codeBackgroundColor = "#0A1526"
+codeTextColor = "#B4D4E8"
+font = "'Inter', 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Inter', 'Segoe UI', system-ui, sans-serif"
+codeFont = "'Cascadia Code', Consolas, monospace"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["36px", "27px", "21px", "18px", "16px", "14px"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "2.15rem"
+metricValueFontWeight = 700
+baseRadius = "14px"
+buttonRadius = "10px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+redColor = "#FB7185"
+redTextColor = "#FDA4AF"
+redBackgroundColor = "#351725"
+greenColor = "#34D399"
+greenTextColor = "#6EE7B7"
+greenBackgroundColor = "#102C29"
+blueColor = "#38BDF8"
+blueTextColor = "#7DD3FC"
+violetColor = "#A78BFA"
+violetTextColor = "#C4B5FD"
+orangeColor = "#FBBF24"
+chartCategoricalColors = ["#67E8F9", "#A78BFA", "#6EE7B7", "#FDA4AF", "#FBBF24", "#7DD3FC"]
+dataframeHeaderBackgroundColor = "#15253C"
+dataframeHeaderTextColor = "#D9E6F6"
+dataframeBorderColor = "#25344B"
+
+[theme.sidebar]
+backgroundColor = "#080F1B"
+secondaryBackgroundColor = "#132238"
+textColor = "#D8E4F4"
+primaryColor = "#22D3EE"
+linkColor = "#67E8F9"
+borderColor = "#1E2D44"
+codeBackgroundColor = "#0D192A"
+codeTextColor = "#B4D4E8"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
