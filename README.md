@@ -123,7 +123,8 @@ Các biểu đồ dưới đây xem được khi đã giải nén bộ artifact 
 
 ### So sánh CV F1_fake giữa A và B
 
-![So sánh CV F1_fake A/B](results/M4/20261109_111834_1dc92972/M5_summary/cv_f1_A_vs_B.png)
+<img width="1360" height="850" alt="cv_f1_A_vs_B" src="https://github.com/user-attachments/assets/e6e29094-9706-4204-9754-8643320dcafd" />
+
 
 ### So sánh các chỉ số trên Test
 
