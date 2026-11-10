@@ -88,8 +88,8 @@ data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
 | 1 | `kiem_tra_du_lieu.py` | Kiểm tra dữ liệu gốc | `ket_qua_kiem_tra.txt` |
 | 2 | `notebooks/01_eda.ipynb` | Đọc 9 nhóm, gán nhãn, làm sạch, kiểm tra khoá `id`, EDA | `users_clean.parquet` (14.368 tài khoản), `results/figures/EDA_*.png` |
 | 3 | `notebooks/02_preprocessing_features.ipynb` | Tạo bộ A; đọc, khử trùng 6.637.615 tweet; tạo bộ B; chốt tập tài khoản có tweet | `accounts_final.csv` (10.197 tài khoản: 1.083 thật / 9.114 giả), `features_A_final.parquet` (12 đặc trưng), `features_B_final.parquet` (20 đặc trưng) |
-| 4 | *(TV2 điền: notebook huấn luyện)* | Chia train/test, huấn luyện LR/DT/RF, cross-validation | *(TV2 điền)* |
-| 5 | *(TV2 điền: dự đoán thử, demo)* | | |
+| 4 | `notebooks/03_train_models.ipynb`, `notebooks/04_cross_validation.ipynb` | TV2: chạy thử M2/M3; dùng Train/Test M4 đã khóa, phân tầng theo group, seed 42; huấn luyện LR/DT/RF trên bộ A/B với CrossValidator 3-fold, chọn theo F1_fake | Train 8.157, Test 2.040; hoàn thành 6 thí nghiệm, lưu `results.csv` và 6 PipelineModel; chọn RF_B (50 cây, maxDepth=10). Hai notebook đã có Markdown và output thực tế |
+| 5 | `predict_test.py`, `src/inference.py`, `app/app.py`, `README_M5.md` | TV2: tải RF_B đã lưu để dự đoán từ CSV hoặc nhập tay 20 đặc trưng; xây dựng Dashboard Streamlit tiếng Việt, hiển thị nhãn và điểm dự đoán, hỗ trợ tải CSV kết quả | Demo hoàn thành; M5 27/27 PASS, Dashboard 11/11 PASS; đã tạo ZIP bàn giao kèm dữ liệu M4, mô hình, kết quả, manifest và checksum SHA-256 | | |
 
 Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc khoảng 2,2 GB tweet nên mất vài phút.
 
