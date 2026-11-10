@@ -25,6 +25,16 @@ Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
 | Phạm Thị Anh Thư | 23643081 | TV1 – dữ liệu, làm sạch, EDA, đặc trưng bộ A và B |
 | Võ Khương Duy | 23646941 | TV2 – mô hình, đánh giá, demo |
 
+**Ký hiệu dùng trong repo:** TV1, TV2 là thành viên 1, 2 theo bảng trên. M1–M5 là các mốc bàn giao giữa hai thành viên, tên thư mục `data/M4`, `models/M4`… lấy theo mốc này:
+
+| Mốc | Nội dung |
+|---|---|
+| M1 | Kiểm tra dữ liệu gốc, `hop_dong_du_lieu.txt` (tên cột, khoá, đặc trưng) |
+| M2 | Bộ A mẫu 1.438 tài khoản, để TV2 chạy thử code |
+| M3 | Bộ A đầy đủ 14.368 tài khoản, chưa lọc theo tweet (chạy thử) |
+| M4 | **Bộ dữ liệu chính thức**: 10.197 tài khoản có tweet, bộ A và B, dùng cho 6 thí nghiệm |
+| M5 | Bàn giao mô hình, kết quả và demo |
+
 ## Cấu trúc thư mục
 
 ```
