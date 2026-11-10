@@ -28,17 +28,31 @@ fake-account-detection/
 ├── hop_dong_du_lieu.txt    # tên cột, khoá, danh sách đặc trưng, cột cấm dùng
 ├── kiem_tra_du_lieu.py     # kiểm tra dữ liệu gốc (số dòng, tên cột)
 ├── ket_qua_kiem_tra.txt    # kết quả của kiem_tra_du_lieu.py
+├── predict_test.py         # dự đoán từ file CSV bằng RF_B đã lưu
 ├── src/
-│   └── spark_session.py    # hàm get_spark() tạo phiên Spark
+│   ├── spark_session.py    # hàm get_spark() tạo phiên Spark
+│   ├── splits.py           # chia Train/Test phân tầng theo nhóm, seed 42
+│   ├── models.py           # pipeline + lưới tham số LR / DT / RF
+│   ├── evaluate.py         # các độ đo, ma trận nhầm lẫn
+│   ├── official_training.py# phiên huấn luyện chính thức M4
+│   ├── inference.py        # tải RF_B đã lưu để dự đoán
+│   └── handover_integrity.py # kiểm tra SHA-256 gói bàn giao
 ├── notebooks/
 │   ├── 00_test_spark.ipynb
 │   ├── 01_eda.ipynb
-│   └── 02_preprocessing_features.ipynb
+│   ├── 02_preprocessing_features.ipynb
+│   ├── 03_train_models.ipynb
+│   ├── 04_cross_validation.ipynb
+│   └── history/            # bản lưu notebook 04 của phiên chính thức
+├── demo/                   # DEMO CHÍNH – trang web Streamlit (xem mục Chạy demo)
+├── scripts/                # script chạy huấn luyện, kiểm tra
+├── reports/                # nhật ký, báo cáo kiểm thử từng bước của TV2
 ├── data/                   # KHÔNG có trên GitHub (xem mục Dữ liệu)
 │   ├── raw/                #   dữ liệu gốc Cresci-2017
-│   └── processed/          #   dữ liệu đã xử lý (parquet, csv)
-├── results/figures/        # hình EDA_*.png, KQ_*.png
-└── models/                 # mô hình đã huấn luyện
+│   ├── processed/          #   dữ liệu đã xử lý, train_ids.csv / test_ids.csv
+│   └── M4/                 #   bộ A, B dùng huấn luyện chính thức
+├── results/                # results.csv, hình EDA_*.png, KQ_*.png
+└── models/                 # 6 mô hình đã huấn luyện (M4)
 ```
 
 `data/`, `results/`, `models/`, `.venv/` và các file `*.csv`, `*.parquet`, `*.zip` được chặn bằng `.gitignore`.
@@ -89,9 +103,19 @@ data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
 | 2 | `notebooks/01_eda.ipynb` | Đọc 9 nhóm, gán nhãn, làm sạch, kiểm tra khoá `id`, EDA | `users_clean.parquet` (14.368 tài khoản), `results/figures/EDA_*.png` |
 | 3 | `notebooks/02_preprocessing_features.ipynb` | Tạo bộ A; đọc, khử trùng 6.637.615 tweet; tạo bộ B; chốt tập tài khoản có tweet | `accounts_final.csv` (10.197 tài khoản: 1.083 thật / 9.114 giả), `features_A_final.parquet` (12 đặc trưng), `features_B_final.parquet` (20 đặc trưng) |
 | 4 | `notebooks/03_train_models.ipynb`, `notebooks/04_cross_validation.ipynb` | TV2: chạy thử M2/M3; dùng Train/Test M4 đã khóa, phân tầng theo group, seed 42; huấn luyện LR/DT/RF trên bộ A/B với CrossValidator 3-fold, chọn theo F1_fake | Train 8.157, Test 2.040; hoàn thành 6 thí nghiệm, lưu `results.csv` và 6 PipelineModel; chọn RF_B (50 cây, maxDepth=10). Hai notebook đã có Markdown và output thực tế |
-| 5 | `predict_test.py`, `src/inference.py`, `app/app.py`, `README_M5.md` | TV2: tải RF_B đã lưu để dự đoán từ CSV hoặc nhập tay 20 đặc trưng; xây dựng Dashboard Streamlit tiếng Việt, hiển thị nhãn và điểm dự đoán, hỗ trợ tải CSV kết quả | Demo hoàn thành; M5 27/27 PASS, Dashboard 11/11 PASS; đã tạo ZIP bàn giao kèm dữ liệu M4, mô hình, kết quả, manifest và checksum SHA-256 | | |
+| 5 | `predict_test.py`, `src/inference.py`, `demo/` | Tải RF_B đã lưu (không huấn luyện lại) để dự đoán từ CSV; trang demo Streamlit 6 tab | Dự đoán từng tài khoản, chạy cả 2.040 tài khoản Test (210 / 7 / 9 / 1.814), xác minh SHA-256 khớp gói bàn giao |
 
 Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc khoảng 2,2 GB tweet nên mất vài phút.
+
+## Chạy demo
+
+Demo chính nằm trong thư mục `demo/`, dùng **mô hình RF_B chính thức** (không huấn luyện lại). Cần có `models/`, `results/`, `data/` của gói bàn giao `M5_handover.zip` (Google Drive) trong thư mục gốc repo. Ở thư mục gốc repo, chạy:
+
+```powershell
+.\demo\chay_demo.bat
+```
+
+Trang demo gồm 6 tab: Phân tích tài khoản (chọn tài khoản mẫu hoặc tự nhập 20 đặc trưng, đồng hồ xác suất, giải thích “vì sao”), Phân tích hàng loạt (chạy cả tập Test bằng Spark hoặc tải CSV, ngưỡng kết luận, lọc / tìm ID / tải kết quả), Dữ liệu (EDA), Kết quả mô hình (bảng 6 mô hình, ROC, mức quan trọng đặc trưng, kiểm tra SHA-256), Quy trình, Giới thiệu. Chi tiết trong `demo/README.md`.
 
 ## Các quyết định chính về dữ liệu
 
