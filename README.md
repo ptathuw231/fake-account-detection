@@ -92,7 +92,15 @@ data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
 
 3. Kiểm tra: `python kiem_tra_du_lieu.py` → phải tìm thấy **18 file CSV**, kết quả ghi vào `ket_qua_kiem_tra.txt`.
 
-**Dữ liệu đã xử lý** (`features_A_final`, `features_B_final`, `accounts_final.csv`) nộp kèm qua Google Drive/USB, giải nén vào `data/processed/` để chạy thẳng phần mô hình mà không cần xử lý lại tweet.
+**Dữ liệu đã xử lý, mô hình và kết quả** (không cần xử lý lại tweet hay huấn luyện lại): tải gói **[Du_lieu_va_mo_hinh_Project19.zip](https://drive.google.com/file/d/1EjiImgGQO2EQub552rv4un-P94MLKvkG/view?usp=drive_link)** (khoảng 5 MB) và **giải nén vào thư mục gốc repo**. Gói gồm:
+
+- `data/processed/` – `users_clean`, `features_A_final`, `features_B_final`, `accounts_final.csv`, `train_ids.csv`, `test_ids.csv`
+- `data/M4/` – bộ A, B dùng cho huấn luyện chính thức
+- `models/M4/20261109_111834_1dc92972/` – 6 mô hình đã huấn luyện
+- `results/` – `results.csv`, hình kết quả
+- `HANDOVER_M5_MANIFEST.json` – mã SHA-256 để kiểm tra file không bị thay đổi
+
+Gói này chỉ chứa đặc trưng đã tổng hợp theo tài khoản, không chứa dữ liệu gốc Cresci-2017.
 
 ## Thứ tự chạy
 
@@ -109,7 +117,7 @@ Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc 
 
 ## Chạy demo
 
-Demo chính nằm trong thư mục `demo/`, dùng **mô hình RF_B chính thức** (không huấn luyện lại). Cần có `models/`, `results/`, `data/` của gói bàn giao `M5_handover.zip` (Google Drive) trong thư mục gốc repo. Ở thư mục gốc repo, chạy:
+Demo chính nằm trong thư mục `demo/`, dùng **mô hình RF_B chính thức** (không huấn luyện lại). Trước tiên tải và giải nén gói [Du_lieu_va_mo_hinh_Project19.zip](https://drive.google.com/file/d/1EjiImgGQO2EQub552rv4un-P94MLKvkG/view?usp=drive_link) vào thư mục gốc repo (xem mục Dữ liệu). Ở thư mục gốc repo, chạy:
 
 ```powershell
 .\demo\chay_demo.bat
@@ -143,7 +151,7 @@ Các chỉ số dưới đây được đánh giá trên Test đã khóa. Precis
 
 Notebook 03 chứa kết quả M2/M3 **DRAFT**, không dùng cho báo cáo chính thức. Notebook 04 giữ `RUN_OFFICIAL=False`, chạy kiểm tra/smoke trên Train và trình bày lại artifact M4 đã lưu; không huấn luyện lại sáu mô hình hoặc đánh giá Test thêm lần nữa.
 
-Các biểu đồ dưới đây xem được khi đã giải nén bộ artifact Drive vào dự án.
+Các biểu đồ dưới đây cũng có trong `demo/figures_tv2/` và trong gói dữ liệu ở mục Dữ liệu.
 
 ### So sánh CV F1_fake giữa A và B
 

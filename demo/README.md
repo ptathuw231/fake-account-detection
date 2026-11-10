@@ -16,7 +16,7 @@ Demo chỉ **đọc** mô hình và kết quả, không huấn luyện lại, kh
 
 ## Chạy
 
-1. Thư mục `demo/` nằm ở **thư mục gốc repo** (ngang hàng `models/`, `results/`, `data/`, `.venv/`). `models/`, `results/`, `data/` không có trên GitHub: lấy từ gói bàn giao `M5_handover.zip` trên Drive.
+1. Thư mục `demo/` nằm ở **thư mục gốc repo** (ngang hàng `models/`, `results/`, `data/`, `.venv/`). `models/`, `results/`, `data/` không có trên GitHub: tải gói [Du_lieu_va_mo_hinh_Project19.zip](https://drive.google.com/file/d/1EjiImgGQO2EQub552rv4un-P94MLKvkG/view?usp=drive_link) và giải nén vào thư mục gốc repo.
 2. Bật Java/Hadoop như khi chạy notebook (JAVA_HOME, HADOOP_HOME).
 3. Ở thư mục gốc repo, chạy:
 
