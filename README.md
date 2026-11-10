@@ -102,7 +102,36 @@ Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc 
 
 ## Kết quả
 
-*(TV2 điền: bảng kết quả 6 mô hình, mô hình tốt nhất, hình `KQ_*.png`)*
+Kết quả chính thức thuộc phiên `20261109_111834_1dc92972`, sử dụng 10.197 tài khoản: 8.157 Train và 2.040 Test. Bộ A gồm 12 đặc trưng, bộ B gồm 20 đặc trưng.
+
+Các chỉ số dưới đây được đánh giá trên Test đã khóa. Precision_fake, Recall_fake và F1_fake tính cho lớp tài khoản giả (`label=1`).
+
+| Thí nghiệm | Accuracy (%) | Precision_fake (%) | Recall_fake (%) | F1_fake (%) | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| LR_A | 96,52 | 98,61 | 97,48 | 98,04 | 0,982993 |
+| DT_A | 98,82 | 100,00 | 98,68 | 99,34 | 0,981440 |
+| RF_A | 99,17 | 99,67 | 99,40 | 99,53 | 0,998370 |
+| LR_B | 95,88 | 99,54 | 95,83 | 97,65 | 0,986827 |
+| DT_B | 98,73 | 99,94 | 98,63 | 99,28 | 0,981732 |
+| **RF_B** | **99,22** | **99,62** | **99,51** | **99,56** | **0,998615** |
+
+**Mô hình chính: Random Forest trên bộ B (RF_B), 50 cây, maxDepth=10.** Mô hình được lựa chọn theo CV F1_fake trên Train trước khi đánh giá Test, không chọn theo kết quả Test.
+
+Notebook 03 chứa kết quả M2/M3 **DRAFT**, không dùng cho báo cáo chính thức. Notebook 04 giữ `RUN_OFFICIAL=False`, chạy kiểm tra/smoke trên Train và trình bày lại artifact M4 đã lưu; không huấn luyện lại sáu mô hình hoặc đánh giá Test thêm lần nữa.
+
+Các biểu đồ dưới đây xem được khi đã giải nén bộ artifact Drive vào dự án.
+
+### So sánh CV F1_fake giữa A và B
+
+![So sánh CV F1_fake A/B](results/M4/20261109_111834_1dc92972/M5_summary/cv_f1_A_vs_B.png)
+
+### So sánh các chỉ số trên Test
+
+![So sánh metric Test A/B](results/M4/20261109_111834_1dc92972/M5_summary/test_metrics_A_vs_B.png)
+
+### Confusion matrix của RF_B
+
+![Confusion matrix RF_B](results/M4/20261109_111834_1dc92972/RF_B_confusion.png)
 
 ## Tài liệu tham khảo dữ liệu
 
