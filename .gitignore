@@ -8,3 +8,4 @@ results/
 __pycache__/
 .ipynb_checkpoints/
 spark_tmp/
+HANDOVER_M5_MANIFEST.json

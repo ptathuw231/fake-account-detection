@@ -1,6 +1,6 @@
 """Đường dẫn và hàm đọc kết quả CHÍNH THỨC của TV2 (chỉ đọc, không sửa file nào của TV2).
 
-Tự tìm thư mục TV2: biến môi trường TV2_DIR, hoặc repo chứa thư mục demo (máy TV2), hoặc bản giải nén M5_handover.zip (máy TV1).
+Mặc định đọc từ thư mục gốc repo (sau khi giải nén gói dữ liệu); đặt biến môi trường TV2_DIR nếu để chỗ khác.
 """
 import hashlib
 import json
@@ -13,9 +13,8 @@ RUN = "20261109_111834_1dc92972"                 # phiên huấn luyện chính 
 
 
 def _tim_tv2():
-    """Tìm thư mục có kết quả M4 của TV2: biến TV2_DIR → repo chứa thư mục demo → bản giải nén trên máy TV1."""
-    ung_vien = [os.environ.get("TV2_DIR"), Path(__file__).resolve().parent.parent,
-                r"D:\Project19\m5_giainen\fake-account-detection"]
+    """Tìm thư mục có mô hình M4: biến môi trường TV2_DIR (nếu đặt), không thì thư mục gốc repo."""
+    ung_vien = [os.environ.get("TV2_DIR"), Path(__file__).resolve().parent.parent]
     for p in ung_vien:
         if p and (Path(p) / "models" / "M4" / RUN / "RF_B").exists():
             return Path(p)

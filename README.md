@@ -25,6 +25,7 @@ Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
 fake-account-detection/
 ├── config.py               # đường dẫn dùng chung, SEED = 42
 ├── requirements.txt        # thư viện Python
+├── requirements_m5_snapshot.txt # phiên bản thư viện đầy đủ lúc TV2 huấn luyện chính thức
 ├── hop_dong_du_lieu.txt    # tên cột, khoá, danh sách đặc trưng, cột cấm dùng
 ├── kiem_tra_du_lieu.py     # kiểm tra dữ liệu gốc (số dòng, tên cột)
 ├── ket_qua_kiem_tra.txt    # kết quả của kiem_tra_du_lieu.py
