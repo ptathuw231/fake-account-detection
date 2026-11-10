@@ -12,6 +12,12 @@ Thí nghiệm chính so sánh hai bộ đặc trưng trên cùng một tập tà
 
 Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
 
+## Xem nhanh
+
+- **Kết quả chạy đã lưu sẵn trong notebook:** mở các file `notebooks/00`–`04` ngay trên GitHub là thấy từng ô và kết quả, không cần chạy.
+- **Chạy lại trên máy (không cần dữ liệu gốc 444 MB):** làm mục *Cài đặt*, tải gói ở mục *Dữ liệu*, rồi chạy `notebooks/00_test_spark.ipynb`, `notebooks/04_cross_validation.ipynb` (Run All) và trang demo (mục *Chạy demo*).
+- Notebook `01`, `02` cần dữ liệu gốc Cresci-2017 (xem mục *Dữ liệu*).
+
 ## Thành viên
 
 | Thành viên | MSSV | Phụ trách |
@@ -75,7 +81,9 @@ py -3.11 -m venv .venv
 pip install -r requirements.txt --no-cache-dir
 ```
 
-Phiên bản chính: `pyspark==3.5.3`, `pandas<3` (pandas 3 chưa tương thích tốt với PySpark 3.5).
+Phiên bản chính: `pyspark==3.5.3`, `pandas<3` (pandas 3 chưa tương thích tốt với PySpark 3.5). Nếu gặp lỗi phiên bản thư viện, cài đúng bản đã dùng: `pip install -r requirements_m5_snapshot.txt`.
+
+Lấy code bằng `git clone` như trên (không dùng *Download ZIP*): notebook 04 kiểm tra đúng repository gốc qua thư mục `.git`. Môi trường ảo phải tên `.venv` và nằm ở thư mục gốc repo.
 
 4. Mở thư mục repo bằng VS Code, chọn kernel **.venv (Python 3.11)** cho các notebook.
 
@@ -94,7 +102,13 @@ data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
 
 3. Kiểm tra: `python kiem_tra_du_lieu.py` → phải tìm thấy **18 file CSV**, kết quả ghi vào `ket_qua_kiem_tra.txt`.
 
-**Dữ liệu đã xử lý, mô hình và kết quả** (không cần xử lý lại tweet hay huấn luyện lại): tải gói **[Du_lieu_va_mo_hinh_Project19.zip](https://drive.google.com/file/d/1EjiImgGQO2EQub552rv4un-P94MLKvkG/view?usp=drive_link)** (khoảng 5 MB) và **giải nén vào thư mục gốc repo**. Gói gồm:
+**Dữ liệu đã xử lý, mô hình và kết quả** (không cần xử lý lại tweet hay huấn luyện lại): tải gói **[Du_lieu_va_mo_hinh_Project19.zip](https://drive.google.com/file/d/1EjiImgGQO2EQub552rv4un-P94MLKvkG/view?usp=drive_link)** (khoảng 5 MB) và **giải nén vào thư mục gốc repo**. Ở thư mục gốc repo, chạy (sửa đường dẫn tới file zip vừa tải):
+
+```powershell
+Expand-Archive "$env:USERPROFILE\Downloads\Du_lieu_va_mo_hinh_Project19.zip" -DestinationPath . -Force
+```
+
+Giải nén đúng thì có thư mục `fake-account-detection\models\M4\20261109_111834_1dc92972\`. Nếu dùng *Extract All* của Windows, nhớ xoá phần tên thư mục mà Windows tự thêm vào cuối đường dẫn, nếu không các thư mục sẽ bị lồng thêm một cấp và demo báo thiếu mô hình. Gói gồm:
 
 - `data/processed/` – `users_clean`, `features_A_final`, `features_B_final`, `accounts_final.csv`, `train_ids.csv`, `test_ids.csv`
 - `data/M4/` – bộ A, B dùng cho huấn luyện chính thức
@@ -103,6 +117,8 @@ data/raw/cresci-2017.csv/datasets_full.csv/<tên nhóm>.csv/tweets.csv
 - `HANDOVER_M5_MANIFEST.json` – mã SHA-256 để kiểm tra file không bị thay đổi
 
 Gói này chỉ chứa đặc trưng đã tổng hợp theo tài khoản, không chứa dữ liệu gốc Cresci-2017.
+
+Chạy lại notebook 01, 02 sẽ ghi đè `data/processed/`; khi đó muốn kiểm tra SHA-256 trong demo thì giải nén lại gói.
 
 ## Thứ tự chạy
 
@@ -126,6 +142,14 @@ Demo chính nằm trong thư mục `demo/`, dùng **mô hình RF_B chính thức
 ```
 
 Trang demo gồm 6 tab: Phân tích tài khoản (chọn tài khoản mẫu hoặc tự nhập 20 đặc trưng, đồng hồ xác suất, giải thích “vì sao”), Phân tích hàng loạt (chạy cả tập Test bằng Spark hoặc tải CSV, ngưỡng kết luận, lọc / tìm ID / tải kết quả), Dữ liệu (EDA), Kết quả mô hình (bảng 6 mô hình, ROC, mức quan trọng đặc trưng, kiểm tra SHA-256), Quy trình, Giới thiệu. Chi tiết trong `demo/README.md`.
+
+Dự đoán từ file CSV không cần giao diện: lấy file mẫu bằng nút *Tải CSV mẫu* ở tab Phân tích hàng loạt, rồi chạy
+
+```powershell
+.venv\Scripts\python.exe predict_test.py --input mau_12_tai_khoan.csv
+```
+
+Kết quả ghi vào `results/demo/<thời điểm>/predictions.csv`.
 
 ## Các quyết định chính về dữ liệu
 

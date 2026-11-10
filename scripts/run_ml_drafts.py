@@ -309,7 +309,7 @@ def write_run_report(root: Path, run_dir: Path, results: dict) -> Path:
              "`Cach_chia_GitHub_Drive_Project19_final.docx`: `https://github.com/ptathuw231/fake-account-detection.git`. "
              "Xem hướng dẫn clone riêng trong `reports/huong_dan_clone_va_chay_TV2.md`; không clone đè hoặc khởi tạo Git giả trong thư mục ZIP.", "",
              "Đã đọc hợp đồng, config, báo cáo bàn giao, notebook/script hiện có và "
-             "`C:/Users/HP/Downloads/Huong_dan_Project_DeTai19_FakeAccount_v15.docx` mục 5.6–5.8.", "",
+             "`Huong_dan_Project_DeTai19_FakeAccount_v15.docx` mục 5.6–5.8.", "",
              "- Seed 42; holdout 80/20 phân tầng theo group, group<10 gộp theo nhãn, theo mục 5.6. "
              "Sắp khóa theo id trước khi chia để không phụ thuộc thứ tự phân vùng Parquet.",
              "- Class weight N_train/(2*n_class) tính một lần từ outer train, dùng chung các fold theo hướng dẫn; không lấy dữ liệu test.",
