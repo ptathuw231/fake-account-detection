@@ -17,6 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.inference import FEATURE_COLS, LOCKED_FILES, MODEL_RUN_ID
+from src.handover_integrity import HISTORICAL_NOTEBOOK, resolve_historical_source
 
 
 NAMES = ("LR_A", "DT_A", "RF_A", "LR_B", "DT_B", "RF_B")
@@ -72,6 +73,10 @@ def _manifest(root: Path) -> dict:
 def _signature(root: Path) -> tuple[tuple[str, int, int], ...]:
     manifest = _manifest(root)
     relatives = set(manifest["files_sha256"]) | {MANIFEST_RELATIVE}
+    # Notebook 04 can contain new explanations/outputs. Keep both its live
+    # state and the exact historical training snapshot in the cache key.
+    if (root / HISTORICAL_NOTEBOOK).exists():
+        relatives.add(HISTORICAL_NOTEBOOK)
     relatives.update(f"{RUN_RELATIVE}/{name}" for name in LOCKED_FILES)
     relatives.update(f"{RUN_RELATIVE}/{name}" for name in (
         "results.csv", "evaluation_complete.json", "evaluation_started.json",
@@ -122,8 +127,12 @@ def _load(root: Path) -> dict:
     before = _signature(root)
     manifest = _manifest(root)
     hashes = {}
+    archived_sources = {}
     for relative, expected in manifest["files_sha256"].items():
-        actual = _sha(_path(root, relative))
+        proof = resolve_historical_source(root, relative, expected)
+        if proof != _path(root, relative):
+            archived_sources[relative] = proof.relative_to(root).as_posix()
+        actual = _sha(proof)
         _require(actual == expected, f"checksum không khớp: {relative}.")
         hashes[relative] = actual
     for name, expected in LOCKED_FILES.items():
@@ -275,7 +284,8 @@ def _load(root: Path) -> dict:
             "features": list(chosen["feature_cols"]), "source_paths": source_paths,
             "checksum_verified": True, "model_loaded": False, "cv_f1_fake": float(chosen["cv_f1_fake"]),
             "verification": {"official_files": len(hashes), "native_model_files": native_files,
-                             "source_files": len(provenance["source_sha256"])}}
+                             "source_files": len(provenance["source_sha256"]),
+                             "archived_source_paths": archived_sources}}
 
 
 def load_official_summary(root: Path) -> dict:

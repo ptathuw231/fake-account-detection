@@ -183,6 +183,11 @@ def run_dashboard_tests(project_root: Path, fixture: Path) -> dict:
                "scope": "REAL_TRAIN_UI_INFERENCE_NO_FIT_NO_OFFICIAL_TEST_RESCORE", "fixture": str(fixture)}
     official_dir = root / "results" / "M4" / OFFICIAL_RUN
     protected = json.loads((official_dir / "handover_manifest.json").read_text(encoding="utf-8"))["files_sha256"]
+    from src.handover_integrity import resolve_historical_source
+    proof_paths = {name: resolve_historical_source(root, name, digest)
+                   for name, digest in protected.items()}
+    live_notebooks = {name: _sha(root / name) for name in (
+        "notebooks/03_train_models.ipynb", "notebooks/04_cross_validation.ipynb")}
     protected = {**protected, "src/inference.py": _sha(root / "src/inference.py"),
                  "predict_test.py": _sha(root / "predict_test.py")}
     # The historical ZIP is a local migration baseline, not a runtime dependency.
@@ -190,6 +195,7 @@ def run_dashboard_tests(project_root: Path, fixture: Path) -> dict:
     legacy_zip_present = (root / OLD_ZIP).exists()
     if legacy_zip_present:
         protected[OLD_ZIP] = OLD_ZIP_SHA
+    proof_paths.update({name: root / name for name in protected if name not in proof_paths})
     summary["legacy_zip_present"] = legacy_zip_present
     data_before = {path.relative_to(root).as_posix(): _sha(path) for path in (root / "data").rglob("*") if path.is_file()}
 
@@ -206,7 +212,8 @@ def run_dashboard_tests(project_root: Path, fixture: Path) -> dict:
         from src import inference
         from app.official_results import load_official_summary
 
-        assert all((root / name).is_file() and _sha(root / name) == digest for name, digest in protected.items())
+        assert all(proof_paths[name].is_file() and _sha(proof_paths[name]) == digest
+                   for name, digest in protected.items())
         sample = pd.read_csv(fixture, dtype={"id": str}, float_precision="round_trip")
         normalized = inference.validate_features(sample)
         assert "id" in sample and sample.id.is_unique and 1 < len(sample) <= 100
@@ -351,11 +358,15 @@ def run_dashboard_tests(project_root: Path, fixture: Path) -> dict:
         streamlit = sys.modules.get("streamlit")
         if streamlit is not None:
             streamlit.cache_resource.clear()
-        changed = [name for name, digest in protected.items() if not (root / name).is_file() or _sha(root / name) != digest]
+        changed = [name for name, digest in protected.items()
+                   if not proof_paths[name].is_file() or _sha(proof_paths[name]) != digest]
+        changed += [name for name, digest in live_notebooks.items()
+                    if not (root / name).is_file() or _sha(root / name) != digest]
         current_data = {path.relative_to(root).as_posix(): _sha(path) for path in (root / "data").rglob("*") if path.is_file()}
         summary["preservation"] = {"status": "PASS" if not changed and current_data == data_before else "FAIL",
                                    "changed_protected": changed, "data_files": len(data_before),
                                    "protected_files": len(protected),
+                                   "current_notebooks_unchanged": not any(name in changed for name in live_notebooks),
                                    "old_ZIP_sha256": _sha(root / OLD_ZIP) if legacy_zip_present else None}
         if changed or current_data != data_before:
             summary["errors"].append("Protected backend, CLI, M4 artifacts, old ZIP or source data changed")

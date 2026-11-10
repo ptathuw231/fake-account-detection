@@ -20,6 +20,9 @@ import sys
 from uuid import uuid4
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.handover_integrity import HISTORICAL_NOTEBOOK, resolve_historical_source
+
 
 OFFICIAL_RUN = "20261109_111834_1dc92972"
 MODEL_NAMES = {"LR_A", "DT_A", "RF_A", "LR_B", "DT_B", "RF_B"}
@@ -105,8 +108,12 @@ def audit_official_run(project_root: Path) -> dict:
     hashes = handover.get("files_sha256")
     if not isinstance(hashes, dict) or len(hashes) != 235:
         raise ValueError("The original handover must contain exactly 235 protected SHA-256 entries")
+    archived_sources = {}
     for name, expected in hashes.items():
-        if _fingerprint(_source(root, name))["sha256"] != expected:
+        proof = resolve_historical_source(root, name, expected)
+        if proof != _source(root, name):
+            archived_sources[name] = proof.relative_to(root).as_posix()
+        if _fingerprint(proof)["sha256"] != expected:
             raise ValueError(f"Original M4 handover checksum changed: {name}")
 
     selection_path = _source(root, f"results/M4/{OFFICIAL_RUN}/selection_complete.json")
@@ -180,6 +187,7 @@ def audit_official_run(project_root: Path) -> dict:
     return {
         "status": "PASS", "run_id": OFFICIAL_RUN, "protected_m4_files": 235,
         "model_artifact_hashes": model_hashes, "models": sorted(MODEL_NAMES),
+        "archived_source_paths": archived_sources,
         "result_rows": len(rows), "result_columns": header, "primary_model": "RF_B",
         "test_predictions_or_evaluations_performed_by_packager": 0,
     }
@@ -268,6 +276,10 @@ def _collect_sources(root: Path, evidence: Path) -> dict[str, Path]:
     for optional in ("requirements_M5.txt", "requirements-m5.txt"):
         if (root / optional).is_file():
             add(optional)
+    # Include the unchanged historical notebook whenever present. Updated
+    # working notebooks and their real outputs retain their normal paths.
+    if (root / HISTORICAL_NOTEBOOK).is_file():
+        add(HISTORICAL_NOTEBOOK)
     tree("data/M4/features_A_final.parquet")
     tree("data/M4/features_B_final.parquet")
     tree(f"models/M4/{OFFICIAL_RUN}")

@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 RUN_ID = "20261109_111834_1dc92972"
 
+from src.handover_integrity import resolve_historical_source
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -44,6 +46,10 @@ def main():
     print("M5 TEST DIR:", directory, flush=True)
     official = ROOT / "results/M4" / RUN_ID
     protected = json.loads((official / "handover_manifest.json").read_text(encoding="utf-8"))["files_sha256"]
+    proof_paths = {name: resolve_historical_source(ROOT, name, digest)
+                   for name, digest in protected.items()}
+    live_notebooks = {name: sha(ROOT / name) for name in (
+        "notebooks/03_train_models.ipynb", "notebooks/04_cross_validation.ipynb")}
     data_before = {p.relative_to(ROOT).as_posix(): sha(p) for p in (ROOT / "data").rglob("*") if p.is_file()}
     summary = {"status": "FAIL", "result_dir": str(directory), "model_run_id": RUN_ID,
                "scope": "REAL_TRAIN_INFERENCE_ONLY_NO_TRAINING_NO_OFFICIAL_TEST_RESCORING",
@@ -75,7 +81,7 @@ def main():
                            and node.func.attr in ("fit", "fitMultiple") for node in ast.walk(tree)), relative
         record("inference_code_contains_no_fit_calls")
         for relative, expected in protected.items():
-            assert (ROOT / relative).is_file() and sha(ROOT / relative) == expected, relative
+            assert proof_paths[relative].is_file() and sha(proof_paths[relative]) == expected, relative
         record("original_M4_235_handover_hashes", files=len(protected))
         train = pd.read_csv(ROOT / "data/processed/train_ids.csv", dtype=str)
         files = sorted((ROOT / "data/M4/features_B_final.parquet").glob("*.parquet"))
@@ -246,10 +252,13 @@ def main():
             except Exception as exc:
                 summary["errors"].append("Cleanup: " + str(exc)); summary["status"] = "FAIL"
         changed = [relative for relative, expected in protected.items()
-                   if not (ROOT / relative).is_file() or sha(ROOT / relative) != expected]
+                   if not proof_paths[relative].is_file() or sha(proof_paths[relative]) != expected]
+        changed += [relative for relative, expected in live_notebooks.items()
+                    if not (ROOT / relative).is_file() or sha(ROOT / relative) != expected]
         current_data = {p.relative_to(ROOT).as_posix(): sha(p) for p in (ROOT / "data").rglob("*") if p.is_file()}
         summary["preservation"] = {"status": "PASS" if not changed and current_data == data_before else "FAIL",
                                    "official_handover_hashes": len(protected), "data_files": len(data_before),
+                                   "current_notebooks_unchanged": not any(name in changed for name in live_notebooks),
                                    "changed_official_files": changed}
         if changed or current_data != data_before:
             summary["status"] = "FAIL"; summary["errors"].append("Official artifacts or data changed")
