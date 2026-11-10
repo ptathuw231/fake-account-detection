@@ -1,4 +1,4 @@
-# Demo gộp – Fake Account Detection
+# Demo – Fake Account Detection
 
 Giao diện demo dùng **mô hình RF_B chính thức của TV2** (run `20261109_111834_1dc92972`, 50 cây, maxDepth 10).
 Demo chỉ **đọc** mô hình và kết quả, không huấn luyện lại, không sửa file nào trong `models/`, `results/`, `data/`.
