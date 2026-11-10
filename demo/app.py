@@ -819,7 +819,7 @@ with tab2:
         if st.button("Kiểm tra SHA-256", icon=":material/verified:"):
             khop, tong, lech = kiem_tra_sha()
             if tong and not lech:
-                st.success(f"{khop}/{tong} file khớp – mô hình và kết quả đúng bản gốc TV2 bàn giao.")
+                st.success(f"{khop}/{tong} file mô hình, kết quả và dữ liệu khớp – đúng bản gốc TV2 bàn giao.")
             else:
                 st.warning(f"{khop}/{tong} file khớp. Lệch hoặc thiếu: " + ", ".join(lech[:5]))
 

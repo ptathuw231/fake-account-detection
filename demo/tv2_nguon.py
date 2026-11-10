@@ -86,11 +86,14 @@ def _sha(p):
 
 
 def xac_minh_sha():
-    """Đối chiếu SHA-256 từng file với HANDOVER_M5_MANIFEST.json của TV2 → (số khớp, tổng, danh sách lệch)."""
+    """Đối chiếu SHA-256 các file mô hình/kết quả/dữ liệu với HANDOVER_M5_MANIFEST.json của TV2 → (số khớp, tổng, danh sách lệch)."""
     man = TV2 / "HANDOVER_M5_MANIFEST.json"
     if not man.exists():
         return 0, 0, ["không thấy HANDOVER_M5_MANIFEST.json"]
     files = json.loads(man.read_text(encoding="utf-8")).get("files", {})
+    # chỉ đối chiếu mô hình, kết quả và dữ liệu (code có thể đã được cập nhật sau khi bàn giao)
+    files = {r: i for r, i in files.items()
+             if r.removeprefix("fake-account-detection/").split("/")[0] in ("models", "results", "data")}
     khop, lech = 0, []
     for rel, info in files.items():
         p = TV2 / rel.removeprefix("fake-account-detection/")
