@@ -17,10 +17,10 @@ from src.spark_session import get_spark
 
 OUT = Path(__file__).resolve().parent         # thư mục chứa demo (tên gì cũng được)
 sys.path.insert(0, str(OUT))
-import tv2_nguon as T                        # đọc mô hình + kết quả chính thức của TV2 (chỉ đọc)
+import tv2_nguon as T                        # đọc mô hình + kết quả chính thức (chỉ đọc)
 
-EDA = config.FIGURES if (config.FIGURES / "EDA_so_tai_khoan.png").exists() else OUT / "figures_eda"  # 6 hình EDA của TV1
-FIG = OUT / "figures_tv2"                    # 7 hình KQ_* vẽ lại từ mô hình TV2 (ve_hinh_tv2.py)
+EDA = config.FIGURES if (config.FIGURES / "EDA_so_tai_khoan.png").exists() else OUT / "figures_eda"  # 6 hình EDA (phần dữ liệu)
+FIG = OUT / "figures_tv2"                    # 7 hình KQ_* vẽ từ mô hình đã lưu (ve_hinh_tv2.py)
 
 st.set_page_config(page_title="Fake Account Detection – Phát hiện tài khoản giả", page_icon="🛡️",
                    layout="wide", initial_sidebar_state="expanded")
@@ -204,7 +204,7 @@ div[data-testid="stColumn"]:has(.ketqua) { position: sticky; top: 72px; align-se
 
 thieu = T.thieu_file()
 if thieu:
-    st.error("Chưa thấy kết quả chính thức của TV2. Kiểm tra lại thư mục giải nén M5_handover.zip "
+    st.error("Chưa thấy mô hình và kết quả. Giải nén gói dữ liệu (link trong README) vào thư mục gốc repo "
              f"(đang tìm ở {T.TV2}) hoặc đặt biến môi trường TV2_DIR.")
     st.code("\n".join(thieu))
     st.stop()
@@ -260,8 +260,8 @@ TI_LE = ["follower_friend_ratio", "avg_tweet_len", "std_tweet_len", "retweet_rat
 
 @st.cache_resource
 def load_model():
-    """Mô hình chính RF_B của TV2 (50 cây, maxDepth 10) – chỉ tải, không huấn luyện lại."""
-    spark = get_spark("Demo v4")
+    """Mô hình chính RF_B (50 cây, maxDepth 10) – chỉ tải, không huấn luyện lại."""
+    spark = get_spark("Fake Account Detection - demo")
     model = PipelineModel.load(str(T.MODELS / "RF_B"))
     return spark, model, model.stages[0].getInputCols()
 
@@ -280,7 +280,7 @@ def load_data():
 
 
 @st.cache_data
-def ket_qua_tv2():
+def ket_qua_chinh_thuc():
     return T.doc_ket_qua()
 
 
@@ -297,7 +297,7 @@ def fso(x, c):
 
 
 def du_doan_bang(pdf):
-    """Dự đoán nhiều dòng bằng RF_B. Ô trống được Imputer (trung vị học trên train của TV2) tự điền."""
+    """Dự đoán nhiều dòng bằng RF_B. Ô trống được Imputer (trung vị học trên tập train) tự điền."""
     schema = StructType([StructField("_stt", LongType(), False)] + [StructField(c, DoubleType(), True) for c in cols])
     dong = [(i,) + tuple(None if pd.isna(v) else float(v) for v in r)
             for i, r in enumerate(pdf[cols].itertuples(index=False, name=None))]
@@ -333,7 +333,7 @@ def dong_ho(p, mau):
 spark, model, cols = load_model()
 med, test_sdf, n_test, sample = load_data()
 quan_trong = pd.Series(model.stages[-1].featureImportances.toArray(), index=cols).sort_values(ascending=False)
-results = ket_qua_tv2()
+results = ket_qua_chinh_thuc()
 chinh = results.loc[results["cv_f1_fake"].idxmax()]          # mô hình chính: chọn theo F1 giả CV (= RF_B)
 so_cay = (re.search(r"numTrees = (\d+)", chinh["tham_so"]) or [None, "?"])[1]
 do_sau = (re.search(r"maxDepth = (\d+)", chinh["tham_so"]) or [None, "?"])[1]
@@ -485,9 +485,9 @@ with tab1:
             if abs(d0 - d1) < 0.05 * (abs(m0 - m1) + 1e-9):
                 kl, nhan = "giua", "Ở giữa"
             elif d0 < d1:
-                kl, nhan = "that", "Giống tk thật"
+                kl, nhan = "that", "Giống tài khoản thật"
             else:
-                kl, nhan = "gia", "Giống tk giả"
+                kl, nhan = "gia", "Giống tài khoản giả"
             dong.append(f"""<div class="gx"><div class="gx-ten">{TEN[c]}
                 <span>Tài khoản này: <b style="color:white">{fso(vals[c], c)}</b> · thật {fso(med.loc[0, c], c)}
                 · giả {fso(med.loc[1, c], c)} · quan trọng {quan_trong[c]:.0%}</span></div>
@@ -501,8 +501,8 @@ with tab1:
         html(f"""<div class="giai"><div class="dau"><div><b>Vì sao mô hình kết luận như vậy?</b><br>
             <span>6 đặc trưng số mà Random Forest dựa vào nhiều nhất, so với trung vị của tài khoản thật và giả
             trong tập train (thang log). Biểu đồ chỉ để xem, muốn đổi thì sửa số ở khung nhập rồi phân tích lại.</span></div>
-            <div class="chu-giai"><span><i style="background:#34d399"></i>Trung vị tk thật</span>
-            <span><i style="background:#fb7185"></i>Trung vị tk giả</span>
+            <div class="chu-giai"><span><i style="background:#34d399"></i>Trung vị tài khoản thật</span>
+            <span><i style="background:#fb7185"></i>Trung vị tài khoản giả</span>
             <span><i style="background:white;width:3px"></i>Tài khoản này</span></div></div>
             {"".join(dong)}</div>""")
         st.caption("Phần so sánh giúp đọc kết quả dễ hơn; Random Forest thực tế kết hợp cả 20 đặc trưng qua "
@@ -526,7 +526,7 @@ with tab_lo:
             st.session_state["lo"] = (kq, thoi_gian, "tập test")
             st.session_state["lo_id"] = st.session_state.get("lo_id", 0) + 1
     else:
-        html("""<div class="ghichu" style="margin-top:0">📄 File CSV (UTF-8) có header, đủ <b>20 cột đặc trưng</b> đã xử lý
+        html("""<div class="ghichu" style="margin-top:0">📄 File CSV (UTF-8) có dòng tiêu đề, đủ <b>20 cột đặc trưng</b> đã xử lý
             (dấu thập phân là dấu chấm), tối đa 10.000 dòng. Có thể kèm cột <b>id</b>, <b>group</b>, <b>label</b>
             (0 = thật, 1 = giả) – nếu có label, demo tự so đúng/sai. Cột <b>std_tweet_len_missing</b> có thể bỏ, demo tự tạo.</div>""")
         st.write("")
@@ -698,14 +698,14 @@ with tab_dl:
         st.caption("3 nhóm traditional_spambots_2/3/4 không có tweet nên không dùng trong thí nghiệm chính; "
                    "nhóm thật chỉ 1.083/3.474 tài khoản có tweet.")
     with c2:
-        html('<div class="muc">Trung vị: thật so với giả</div>')
+        html('<div class="muc">Trung vị: thật so với giả (14.368 tài khoản ban đầu)</div>')
         html('<table class="bangvn"><tr><th>Đặc trưng</th><th class="so">Thật</th><th class="so">Giả</th></tr>' + "".join(
             f'<tr><td>{t}</td><td class="so">{a}</td><td class="so">{b}</td></tr>' for t, a, b in
             [("Số tweet đã đăng", "6.609", "47"), ("Số người theo dõi", "341", "12"),
              ("Số người đang theo dõi", "319", "225"), ("Số lượt thích", "1.286", "0"), ("Số danh sách", "2", "0")])
              + '</table>')
         html("""<div class="ghichu" style="margin-top:8px">Tài khoản giả đăng ít, gần như không thích bài nào và ít người
-            theo dõi – khác biệt rất rõ, nên mô hình đạt điểm cao.</div>""")
+            theo dõi – khác biệt rất rõ, là một lý do mô hình đạt điểm cao.</div>""")
 
     html('<div class="muc">Biểu đồ khám phá dữ liệu (EDA)</div>')
     c1, c2 = st.columns([2, 1], gap="medium")
@@ -774,7 +774,7 @@ with tab2:
     st.dataframe(bang.style.format(lambda v: vn(v), subset=cot_so)
                      .highlight_max(subset=cot_so, color="rgba(139,92,246,.35)"),
                  hide_index=True)
-    st.caption("Ô tô tím = cao nhất mỗi cột. Mô hình chính được chọn theo F1 giả (CV) – CrossValidator 3 fold chỉ trên "
+    st.caption("Ô được tô tím là giá trị cao nhất mỗi cột. Mô hình chính được chọn theo F1 giả (CV) – CrossValidator 3 fold chỉ trên "
                "train, khoá lại trước khi đánh giá tập test; tập test chỉ dùng để báo cáo. Demo dùng chính mô hình này.")
 
     hinh = [("KQ_f1_fake_A_vs_B.png", "F1 (lớp giả): bộ A so với bộ B"),
@@ -785,7 +785,7 @@ with tab2:
             ("KQ_roc_B.png", "Đường ROC – bộ B (Random Forest)")]
     html('<div class="muc">Biểu đồ đánh giá</div>')
     if not (FIG / "KQ_feature_importance.png").exists():
-        st.info("Chưa có hình. Chạy `ve_hinh_tv2.py` (trong thư mục demo) một lần để vẽ 7 hình từ mô hình của TV2.")
+        st.info("Chưa có hình. Chạy `ve_hinh_tv2.py` (trong thư mục demo) một lần để vẽ 7 hình từ mô hình đã lưu.")
     for i in range(0, len(hinh), 2):
         for khung, (f, cap) in zip(st.columns(2, gap="medium"), hinh[i:i + 2]):
             if (FIG / f).exists():
@@ -814,12 +814,12 @@ with tab2:
              <li><b>AUC</b> – khả năng xếp tài khoản giả cao hơn tài khoản thật, xét trên mọi ngưỡng.</li></ul></div>""")
 
     with st.expander("🔐 Xác minh nguồn kết quả (SHA-256)"):
-        st.write(f"Số liệu và mô hình đọc từ phiên huấn luyện chính thức `{T.RUN}` của TV2. "
-                 "Bấm để đối chiếu mã SHA-256 từng file với danh mục bàn giao (HANDOVER_M5_MANIFEST.json).")
+        st.write(f"Số liệu và mô hình đọc từ phiên huấn luyện chính thức `{T.RUN}`. "
+                 "Bấm để đối chiếu mã SHA-256 (“dấu vân tay”) từng file với danh mục kiểm tra HANDOVER_M5_MANIFEST.json.")
         if st.button("Kiểm tra SHA-256", icon=":material/verified:"):
             khop, tong, lech = kiem_tra_sha()
             if tong and not lech:
-                st.success(f"{khop}/{tong} file mô hình, kết quả và dữ liệu khớp – đúng bản gốc TV2 bàn giao.")
+                st.success(f"Toàn vẹn: {khop}/{tong} file mô hình, kết quả và dữ liệu khớp mã SHA-256 – không file nào bị thay đổi sau khi huấn luyện.")
             else:
                 st.warning(f"{khop}/{tong} file khớp. Lệch hoặc thiếu: " + ", ".join(lech[:5]))
 
