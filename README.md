@@ -187,7 +187,7 @@ Các chỉ số dưới đây được đánh giá trên Test đã khóa. Precis
 
 Notebook 03 chứa kết quả M2/M3 **DRAFT**, không dùng cho báo cáo chính thức. Notebook 04 giữ `RUN_OFFICIAL=False`, chạy kiểm tra/smoke trên Train và trình bày lại artifact M4 đã lưu; không huấn luyện lại sáu mô hình hoặc đánh giá Test thêm lần nữa.
 
-Các biểu đồ dưới đây cũng có trong `demo/figures_tv2/` và trong gói dữ liệu ở mục Dữ liệu.
+Các biểu đồ dưới đây cũng có trong `demo/figures_tv2/` và trong gói dữ liệu ở mục Dữ liệu. Toàn bộ hình kết quả trong báo cáo có thể vẽ lại bằng `demo/ve_hinh_tv2.py` và `demo/ve_hinh_bao_cao.py` (xem `demo/README.md`).
 
 ### So sánh CV F1_fake giữa A và B
 

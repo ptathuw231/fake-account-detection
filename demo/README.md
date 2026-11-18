@@ -10,9 +10,11 @@ Demo chỉ **đọc** mô hình và kết quả, không huấn luyện lại, kh
 | `app.py` | Giao diện Streamlit (6 tab) |
 | `tv2_nguon.py` | Đọc mô hình, results.csv, selection_*.json, train/test đã khoá; kiểm tra SHA-256 theo `HANDOVER_M5_MANIFEST.json` |
 | `ve_hinh_tv2.py` | Vẽ 7 hình KQ_* tiếng Việt từ RF_A/RF_B (đã vẽ sẵn trong `figures_tv2/`) |
+| `ve_hinh_bao_cao.py` | Vẽ lại các hình kết quả của báo cáo (Hình 5.1, 5.2, 5.6, 5.7, 5.8, 5.10, 5.11) từ kết quả chính thức, lưu vào `figures_bao_cao/` |
 | `chay_demo.bat` | Mở demo (giao diện tối) |
 | `figures_tv2/` | 7 hình kết quả |
 | `figures_eda/` | 6 hình EDA của TV1 |
+| `figures_bao_cao/` | Các hình kết quả dùng trong báo cáo |
 
 ## Chạy
 
@@ -25,6 +27,17 @@ Demo chỉ **đọc** mô hình và kết quả, không huấn luyện lại, kh
 ```
 
 Demo tự tìm mô hình ở `models/M4/20261109_111834_1dc92972/`. Nếu để chỗ khác thì đặt biến môi trường `TV2_DIR` trỏ tới thư mục chứa `models/`, `results/`, `data/`.
+
+## Vẽ lại hình trong báo cáo
+
+Ở thư mục gốc repo (đã giải nén gói dữ liệu), chạy:
+
+```powershell
+.\.venv\Scripts\python.exe demo\ve_hinh_tv2.py
+.\.venv\Scripts\python.exe demo\ve_hinh_bao_cao.py
+```
+
+`ve_hinh_tv2.py` vẽ Hình 5.4, 5.5, 5.9 (và các hình ma trận nhầm lẫn, ROC từng bộ); `ve_hinh_bao_cao.py` vẽ các hình còn lại của Chương 5. Thêm `--khong-spark` nếu chỉ muốn vẽ các hình không cần Spark (bỏ qua Hình 5.8). Hình 4.2, 4.3 do notebook 01 vẽ.
 
 ## Kiểm tra nhanh
 
