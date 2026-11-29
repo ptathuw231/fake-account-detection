@@ -80,7 +80,7 @@ fake-account-detection/
 **Yêu cầu:** Python 3.11, Java 17, Git. Máy dùng khi làm đề tài: Windows 11, RAM 16 GB.
 
 1. **Java 17** – cài JDK 17, tạo biến môi trường `JAVA_HOME` trỏ tới thư mục JDK.
-2. **Hadoop cho Windows** – tải `winutils.exe` và `hadoop.dll` (Hadoop 3.3.x) vào `C:\hadoop\bin`, tạo biến `HADOOP_HOME = C:\hadoop` và thêm `C:\hadoop\bin` vào `Path`. (Không cần trên Linux/macOS.)
+2. **Hadoop cho Windows** – tải `winutils.exe` và `hadoop.dll` (thư mục `hadoop-3.3.x/bin` tại https://github.com/cdarlint/winutils) vào `C:\hadoop\bin`, tạo biến `HADOOP_HOME = C:\hadoop` và thêm `C:\hadoop\bin` vào `Path`. (Không cần trên Linux/macOS.)
 3. **Lấy code và cài thư viện** (PowerShell):
 
 ```powershell
@@ -92,6 +92,8 @@ pip install -r requirements.txt --no-cache-dir
 ```
 
 Phiên bản chính: `pyspark==3.5.3`, `pandas<3` (pandas 3 chưa tương thích tốt với PySpark 3.5). Nếu gặp lỗi phiên bản thư viện, cài đúng bản đã dùng: `pip install -r requirements_m5_snapshot.txt`.
+
+Nếu lệnh `Activate.ps1` báo lỗi *running scripts is disabled*, chạy `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` rồi kích hoạt lại (chỉ có tác dụng trong cửa sổ PowerShell đang mở).
 
 Lấy code bằng `git clone` như trên (không dùng *Download ZIP*): notebook 04 kiểm tra đúng repository gốc qua thư mục `.git`. Môi trường ảo phải tên `.venv` và nằm ở thư mục gốc repo.
 
@@ -150,6 +152,8 @@ Demo chính nằm trong thư mục `demo/`, dùng **mô hình RF_B chính thức
 ```powershell
 .\demo\chay_demo.bat
 ```
+
+Trên Linux/macOS (hoặc không dùng file `.bat`): kích hoạt `.venv` rồi chạy `streamlit run demo/app.py`, mở trình duyệt tại http://localhost:8501.
 
 Trang demo gồm 6 tab: Phân tích tài khoản (chọn tài khoản mẫu hoặc tự nhập 20 đặc trưng, đồng hồ xác suất, giải thích “vì sao”), Phân tích hàng loạt (chạy cả tập Test bằng Spark hoặc tải CSV, ngưỡng kết luận, lọc / tìm ID / tải kết quả), Dữ liệu (EDA), Kết quả mô hình (bảng 6 mô hình, ROC, mức quan trọng đặc trưng, kiểm tra SHA-256), Quy trình, Giới thiệu. Chi tiết trong `demo/README.md`.
 
