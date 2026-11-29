@@ -17,6 +17,7 @@ Mô hình: Logistic Regression, Decision Tree, Random Forest (Spark MLlib).
 - **Kết quả chạy đã lưu sẵn trong notebook:** mở các file `notebooks/00`–`04` ngay trên GitHub là thấy từng ô và kết quả, không cần chạy.
 - **Chạy lại trên máy (không cần dữ liệu gốc 444 MB):** làm mục *Cài đặt*, tải gói ở mục *Dữ liệu*, rồi chạy `notebooks/00_test_spark.ipynb`, `notebooks/04_cross_validation.ipynb` (Run All) và trang demo (mục *Chạy demo*).
 - Notebook `01`, `02` cần dữ liệu gốc Cresci-2017 (xem mục *Dữ liệu*).
+- Notebook `03` là bản chạy thử (DRAFT) trên dữ liệu mẫu `data/M2`, `data/M3` dùng nội bộ khi bàn giao giữa hai thành viên, không có trong gói dữ liệu, nên **chỉ cần xem kết quả đã lưu sẵn** trong notebook. Kết quả chính thức nằm ở notebook `04` và trang demo. Muốn chạy lại notebook `03`: chạy notebook `02` (cần dữ liệu gốc), rồi chép `data/processed/features_A_sample.parquet` vào `data/M2/` và `data/processed/features_A_v1.parquet` vào `data/M3/`.
 
 ## Thành viên
 
@@ -69,7 +70,7 @@ fake-account-detection/
 │   ├── raw/                #   dữ liệu gốc Cresci-2017
 │   ├── processed/          #   dữ liệu đã xử lý, train_ids.csv / test_ids.csv
 │   └── M4/                 #   bộ A, B dùng huấn luyện chính thức
-├── results/                # results.csv, hình EDA_*.png, KQ_*.png
+├── results/                # results/M4/<run>/: results.csv, hình kết quả; results/figures/: hình EDA
 └── models/                 # 6 mô hình đã huấn luyện (M4)
 ```
 
@@ -125,7 +126,7 @@ Giải nén đúng thì có thư mục `fake-account-detection\models\M4\2026110
 - `data/processed/` – `users_clean`, `features_A_final`, `features_B_final`, `accounts_final.csv`, `train_ids.csv`, `test_ids.csv`
 - `data/M4/` – bộ A, B dùng cho huấn luyện chính thức
 - `models/M4/20261109_111834_1dc92972/` – 6 mô hình đã huấn luyện
-- `results/` – `results.csv`, hình kết quả
+- `results/` – `M4/20261109_111834_1dc92972/results.csv`, hình kết quả
 - `HANDOVER_M5_MANIFEST.json` – mã SHA-256 để kiểm tra file không bị thay đổi
 
 Gói này chỉ chứa đặc trưng đã tổng hợp theo tài khoản, không chứa dữ liệu gốc Cresci-2017.
@@ -143,7 +144,7 @@ Chạy lại notebook 01, 02 sẽ ghi đè `data/processed/`; khi đó muốn ki
 | 4 | `notebooks/03_train_models.ipynb`, `notebooks/04_cross_validation.ipynb` | TV2: chạy thử M2/M3; dùng Train/Test M4 đã khóa, phân tầng theo group, seed 42; huấn luyện LR/DT/RF trên bộ A/B với CrossValidator 3-fold, chọn theo F1_fake | Train 8.157, Test 2.040; hoàn thành 6 thí nghiệm, lưu `results.csv` và 6 PipelineModel; chọn RF_B (50 cây, maxDepth=10). Hai notebook đã có Markdown và output thực tế |
 | 5 | `predict_test.py`, `src/inference.py`, `demo/` | Tải RF_B đã lưu (không huấn luyện lại) để dự đoán từ CSV; trang demo Streamlit 6 tab | Dự đoán từng tài khoản, chạy cả 2.040 tài khoản Test (210 / 7 / 9 / 1.814), xác minh SHA-256 khớp gói bàn giao |
 
-Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc khoảng 2,2 GB tweet nên mất vài phút.
+Mở từng notebook và chạy **Run All** theo thứ tự. Notebook 02 đọc khoảng 2,2 GB tweet nên mất vài phút. Notebook 03 không cần chạy lại (xem mục *Xem nhanh*). Đã kiểm tra trên máy mới (clone + gói dữ liệu, không có dữ liệu gốc): notebook 00, 04, `predict_test.py` và demo chạy đúng, demo ra ma trận 210 / 7 / 9 / 1.814.
 
 ## Chạy demo
 
